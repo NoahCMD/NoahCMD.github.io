@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafael Araujo Correa - Backend Portfolio</title>
+<style>
+  :root {
+    --bg: #f7fbfc;
+    --surface: #ffffff;
+    --ink: #16213a;
+    --muted: #4f5a70;
+    --line: #dce7eb;
+    --accent: #0d7f87;
+    --accent-2: #2452b8;
+    --accent-soft: #e8f5f7;
+    --radius: 14px;
+    --shadow: 0 14px 40px rgba(22, 33, 58, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+  }
+
+  body {
+    font-family: 'Liberation Sans', 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 8% 6%, #d9eef2 0, transparent 42%),
+      radial-gradient(circle at 90% 0%, #dce5fb 0, transparent 35%),
+      var(--bg);
+    line-height: 1.55;
+    padding: 32px 18px 56px;
+  }
+
+  .container {
+    width: min(980px, 100%);
+    margin: 0 auto;
+    display: grid;
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: auto -100px -120px auto;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(13, 127, 135, 0.16) 0%, rgba(13, 127, 135, 0) 72%);
+    pointer-events: none;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+    line-height: 1.06;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .role {
+    font-size: 1rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .meta a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .meta a:hover {
+    border-color: var(--muted);
+  }
+
+  .summary {
+    font-size: 1rem;
+    color: #1f2f50;
+    max-width: 80ch;
+  }
+
+  .section-title {
+    font-size: 0.9rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  .featured {
+    border: 1px solid #c7e6e9;
+    background: linear-gradient(120deg, #f0fbfc, #f7f9ff);
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .featured-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .featured h3 {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .badge {
+    background: #0d7f87;
+    color: #ffffff;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 6px 10px;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  .featured p {
+    color: #274156;
+    margin-bottom: 12px;
+  }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .kpi {
+    border: 1px solid #cfe2ef;
+    border-radius: 10px;
+    padding: 10px;
+    background: #ffffff;
+  }
+
+  .kpi strong {
+    display: block;
+    color: #1d3f89;
+    font-size: 0.98rem;
+    margin-bottom: 2px;
+  }
+
+  .kpi span {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stack span {
+    font-size: 0.82rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid #c5e4e8;
+    color: #175c68;
+    padding: 5px 10px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 18px;
+  }
+
+  .timeline {
+    display: grid;
+    gap: 12px;
+  }
+
+  .item {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    background: #fcfefe;
+  }
+
+  .item-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+    align-items: baseline;
+  }
+
+  .item h4 {
+    font-size: 1rem;
+    color: #20407d;
+  }
+
+  .item .period {
+    font-size: 0.82rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .item .title {
+    color: #23324f;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+  }
+
+  .item ul {
+    padding-left: 18px;
+    color: #334868;
+    font-size: 0.9rem;
+    display: grid;
+    gap: 6px;
+  }
+
+  .skills {
+    display: grid;
+    gap: 10px;
+  }
+
+  .skill-block {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    background: #fcfefe;
+  }
+
+  .skill-block h5 {
+    font-size: 0.88rem;
+    color: #1f355f;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .skill-block p {
+    color: #3d4d68;
+    font-size: 0.9rem;
+  }
+
+  .projects {
+    display: grid;
+    gap: 10px;
+  }
+
+  .project {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .project h4 {
+    font-size: 0.98rem;
+    color: #1d3f89;
+    margin-bottom: 6px;
+  }
+
+  .project p {
+    color: #3a4e71;
+    font-size: 0.9rem;
+  }
+
+  .footer {
+    text-align: center;
+    color: #4c5f7e;
+    font-size: 0.86rem;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    body {
+      padding: 16px 12px 32px;
+    }
+
+    .card {
+      padding: 16px;
+    }
+
+    .kpis {
+      grid-template-columns: 1fr;
+    }
+
+    .meta {
+      font-size: 0.88rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="container">
+    <section class="card hero">
+      <h1>Rafael Araujo Correa</h1>
+      <p class="role">Back-end Developer | Python, ETL, Event-Driven Systems</p>
+      <div class="meta">
+        <span>Brasilia, Brazil (Open to Remote)</span>
+        <a href="mailto:noaharaujocorrea@gmail.com">noaharaujocorrea@gmail.com</a>
+        <a href="tel:+5561981287667">+55 61 98128-7667</a>
+        <a href="https://linkedin.com/in/rafael-correa-9b3a2b334">linkedin.com/in/rafael-correa-9b3a2b334</a>
+      </div>
+      <p class="summary">
+        I build backend systems that move real data in production. At Hex360, I own ETL and API work that processes satellite imagery, geospatial transformations, and event-driven integrations used by public-sector teams. This page focuses on practical systems work, data contracts, and delivery under real operational constraints.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Featured Project</h2>
+      <article class="featured">
+        <div class="featured-head">
+          <h3>Omie Medallion ETL</h3>
+          <span class="badge">Latest Build</span>
+        </div>
+        <p>
+          Production-style ETL pipeline for Omie ERP data into PostgreSQL using Bronze/Silver/Gold layering, orchestrated by Apache Airflow. Built for idempotent re-runs, clean transformation boundaries, and reproducible local execution via Docker Compose.
+        </p>
+        <div class="kpis">
+          <div class="kpi">
+            <strong>3 Data Layers</strong>
+            <span>Bronze, Silver, Gold contracts</span>
+          </div>
+          <div class="kpi">
+            <strong>120 Mock Records</strong>
+            <span>Realistic demo extraction mode</span>
+          </div>
+          <div class="kpi">
+            <strong>Daily DAG</strong>
+            <span>Scheduled 02:00 BRT orchestration</span>
+          </div>
+          <div class="kpi">
+            <strong>CI Quality Gate</strong>
+            <span>Ruff + Pytest on push/PR</span>
+          </div>
+        </div>
+        <div class="stack">
+          <span>Python 3.11</span>
+          <span>Apache Airflow 2.9</span>
+          <span>PostgreSQL 16</span>
+          <span>psycopg2</span>
+          <span>Docker Compose</span>
+          <span>Pytest</span>
+          <span>Ruff</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 class="section-title">Experience Snapshot</h2>
+        <div class="timeline">
+          <div class="item">
+            <div class="item-head">
+              <h4>Hex360</h4>
+              <span class="period">2025 - Present</span>
+            </div>
+            <p class="title">Back-end Developer</p>
+            <ul>
+              <li>Designed and maintained satellite imagery ETL pipelines with NDVI processing and PostGIS loads for production dashboards.</li>
+              <li>Built Django REST APIs and integrated auth flows with OAuth2/OIDC using Keycloak.</li>
+              <li>Implemented RabbitMQ workflows to decouple ingestion, transformation, and integration tasks.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <div class="item-head">
+              <h4>Independent</h4>
+              <span class="period">2023 - 2025</span>
+            </div>
+            <p class="title">Freelance Back-end Developer</p>
+            <ul>
+              <li>Delivered backend services and integrations for clients in e-commerce and service operations.</li>
+              <li>Built API and webhook integrations from scoping through deployment.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <div class="item-head">
+              <h4>Independent</h4>
+              <span class="period">2016 - 2025</span>
+            </div>
+            <p class="title">Online English Instructor</p>
+            <ul>
+              <li>9 years of online instruction with custom lesson design and measurable student progress.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="card">
+        <h2 class="section-title">Tech Focus</h2>
+        <div class="skills">
+          <div class="skill-block">
+            <h5>Languages</h5>
+            <p>Python, TypeScript, JavaScript, SQL</p>
+          </div>
+          <div class="skill-block">
+            <h5>Backend</h5>
+            <p>Django, DRF, REST APIs, Webhooks, Microservices</p>
+          </div>
+          <div class="skill-block">
+            <h5>Data Engineering</h5>
+            <p>PostgreSQL, PostGIS, ETL pipelines, data transformation</p>
+          </div>
+          <div class="skill-block">
+            <h5>Messaging and Auth</h5>
+            <p>RabbitMQ, OAuth2, OIDC, Keycloak, JWT</p>
+          </div>
+          <div class="skill-block">
+            <h5>Infra</h5>
+            <p>Docker, Git, CI/CD</p>
+          </div>
+          <div class="skill-block">
+            <h5>Languages</h5>
+            <p>Portuguese (Native), English (C2), Japanese (B1), Spanish (A2)</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <h4>Satellite Imagery ETL for Agronomic Yield Estimation</h4>
+          <p>Pipeline combining remote-sensing ingestion, NDVI transformation, and crop-calendar cross-referencing to produce property-level estimates used in production environments.</p>
+        </article>
+        <article class="project">
+          <h4>FUNAI Monitoring Integrations</h4>
+          <p>Authenticated webhook and callback integrations that feed real-time signals related to wildfire events, mining activity, and land encroachment monitoring.</p>
+        </article>
+        <article class="project">
+          <h4>Automated Reporting for HR and INMET Data</h4>
+          <p>Rule-based middleware that consumes structured inputs and generates standardized reports, replacing manual reporting cycles with automated generation.</p>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer">Dual-degree candidate at University of Brasilia (Aerospace Engineering and Software Engineering, expected 2027)</p>
+  </main>
+</body>
+</html>
